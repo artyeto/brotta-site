@@ -80,6 +80,9 @@
   // Medidas provisórias até a loja informar as reais (lente, ponte, haste, largura total, em mm).
   const MEDIDAS = { larguraTotal: 140, lente: 50, ponte: 20, haste: 145, plaquetas: false }; // plaquetas: a ponte de acetato apoia direto no nariz
   // Acetato translúcido (Blu e Cur): quanto da pele aparece pela frente, de 0 (opaco) a 0,9.
+  // Altura inicial (mm, negativo = mais baixo): o motor põe a parte de baixo da ponte 2 mm acima da linha das pupilas;
+  // -4 leva o alto do arco do nariz para o fundo da pupila, a posição natural pedida pela Marie (1/12/2026).
+  const ALTURA = Number(new URLSearchParams(location.search).get('h') ?? -4);
   const TRANSLUCIDO = Number(new URLSearchParams(location.search).get('t') ?? 0.2);
   // medidas de cada armação somam-se às MEDIDAS; alturaHaste (mm): a haste genérica fica fina como a real
   const ARMACOES = [
@@ -138,7 +141,7 @@
       const m = await import('/demo/provador.js');
       provadorIdioma = provadorIdioma || idioma;
       m.abrirProvador({
-        titulo: 'Marie-Sophie Dion', sol: false, idioma: provadorIdioma, medidas: MEDIDAS, translucido: TRANSLUCIDO,
+        titulo: 'Marie-Sophie Dion', sol: false, idioma: provadorIdioma, medidas: MEDIDAS, translucido: TRANSLUCIDO, altura: ALTURA,
         cores: ARMACOES.map((a) => ({ id: a.id, nome: `${a.nome} ${a.cor}`, frente: a.frente, medidas: a.medidas })),
         inicial: Number(botao.dataset.provar),
       });
