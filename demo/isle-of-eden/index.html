@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virtual try-on preview for Isle of Eden | Brotta</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F0E8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .demo-nav { position: sticky; top: 0; z-index: 10; background: rgba(243,240,232,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--rule); }
+  .demo-nav .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .demo-hero { padding: clamp(40px, 7vw, 88px) 0 clamp(24px, 4vw, 40px); }
+  .demo-hero h1 { font: 800 clamp(36px, 5.4vw, 72px)/0.98 var(--font); letter-spacing: -0.045em; margin: 0 0 18px; max-width: 16ch; }
+  .demo-hero p { font: 400 clamp(18px, 1.6vw, 21px)/1.45 var(--font); color: var(--ink-2); margin: 0; max-width: 46ch; }
+  .frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; padding-bottom: clamp(40px, 6vw, 72px); }
+  .frame { background: var(--sheet); border: 1px solid var(--rule); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .frame figure { margin: 0; aspect-ratio: 4 / 3; border-radius: 12px; background: #fff; display: grid; place-items: center; overflow: hidden; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .frame h2 { font: 700 21px/1.2 var(--font); margin: 0; letter-spacing: -0.01em; }
+  .frame .sub { font-size: 15px; color: var(--ink-3); margin: -8px 0 0; }
+  .frame .btn { justify-content: center; width: 100%; }
+  .notes { border-top: 1px solid var(--rule); padding-top: 28px; padding-bottom: 56px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); font-size: 15px; color: var(--ink-2); }
+  .notes p { margin: 0; }
+  .notes strong { color: var(--ink); }
+  .demo-foot { background: var(--ink); color: var(--paper); padding: 28px 0; font-size: 15px; }
+  .demo-foot .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+  .demo-foot a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sprout" viewBox="0 0 32 32"><path d="M16 29V15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M16 16c0-6.5 4.6-11 11-11 0 6.4-4.5 11-11 11z" fill="currentColor"/><path d="M16 19c0-4.6-3.3-7.8-7.8-7.8 0 4.5 3.2 7.8 7.8 7.8z" fill="currentColor" opacity=".55"/></symbol>
+</svg>
+
+<header class="demo-nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Brotta"><svg><use href="#i-sprout"/></svg>brotta</a>
+  </div>
+</header>
+
+<main>
+  <section class="demo-hero">
+    <div class="wrap">
+      <h1>Virtual try-on preview for Isle of Eden</h1>
+      <p>The Drew, the Remi and the Felina, built from the front photos already on your site. Try them with your phone camera or with a photo.</p>
+    </div>
+  </section>
+
+  <section class="wrap frames" id="frames"></section>
+
+  <section class="wrap notes">
+    <p><strong>Private by design.</strong> The camera image is processed only on the device. Nothing is sent or saved.</p>
+    <p><strong>Approximate size.</strong> Lens, bridge and temple sizes come from your product pages. The total width is estimated from the photos until we receive yours.</p>
+    <p><strong>Best on a phone.</strong> Open this page on your phone and allow the camera. On a computer you can upload a photo.</p>
+  </section>
+</main>
+
+<footer class="demo-foot">
+  <div class="wrap">
+    <span>Prepared for Isle of Eden by Brotta.</span>
+    <span><a href="mailto:brotta.saas@gmail.com">brotta.saas@gmail.com</a> · <a href="https://brotta.online">brotta.online</a></span>
+  </div>
+</footer>
+
+<script type="module">
+  const Q = new URLSearchParams(location.search);
+  // Medidas do site da Isle of Eden (lente, ponte, haste); largura total estimada pelas fotos (mm).
+  // Lente CAT 3 preta polarizada: cinza-fumê neutro-quente. Nas fotos das modelos a lente real deixa passar ~11% do que há
+  // atrás (olho e pele); #3a383e saía um buraco preto e #75716f clara demais num rosto sem óculos (L* 30 sobre pele de L* 65).
+  const LENTE = '#5a5754';
+  // Drew: acetato azul translúcido; sem translucidez o motor pinta opaco e sai lavanda claro no rosto. Com 0,55 a pele passa
+  // o bastante para o aro escurecer num rosto escuro ou na sombra, como o real.
+  const T_DREW = Number(Q.get('t') ?? 0.55);
+  const COM_LADO = Q.get('lado') !== '0';
+  // Drew: dobradiça e pinos (escuros na foto) ficam opacos e sem escurecer. No rosto o acetato real é cinza-ardósia
+  // (o catálogo, sobre fundo branco, puxa para o azul): a frente teve 45% da saturação tirada, a matiz puxada para 212° e os
+  // escuros clareados (gama 0,7; a plaquinha da dobradiça saía um bloco preto); a foto de lado (sintética), 55% da saturação.
+  // A haste escurece 0,6 e deixa passar 0,7 da pele: opaca, ela ficava clara no lado da sombra, onde a real é quase preta.
+  const ESCURECER_HASTE = Number(Q.get('eh') ?? 0.6);
+  const HASTE_TRANSL = Number(Q.get('ht') ?? 0.7);
+  // Felina: saía ~5% mais larga e com as pontas de cima ~15% acima do real nas fotos das modelos.
+  // Largura total 138 (e não 144) e a frente achatada só um pouco (0,93 na vertical), sem deformar o gatinho.
+  const LARGURA_FELINA = Number(Q.get('lf') ?? 138);
+  const ARMACOES = [
+    { id: 1, nome: 'The Drew', cor: 'Blue', foto: 'img/drew-blue.jpg', frente: 'img/drew-blue-provador.png', lado: 'img/drew-blue-lado.png',
+      medidas: { larguraTotal: 152, lente: 53, ponte: 20, haste: 145 }, translucido: T_DREW, escuroOpaco: true, escurecerHaste: ESCURECER_HASTE, hasteTranslucida: HASTE_TRANSL },
+    { id: 2, nome: 'Remi', cor: 'Tortoise', foto: 'img/remi-tortoise.jpg', frente: 'img/remi-tortoise-provador.png', lado: 'img/remi-tortoise-lado.png',
+      medidas: { larguraTotal: 143, lente: 53, ponte: 20, haste: 145 } },
+    { id: 3, nome: 'Felina', cor: 'Black', foto: 'img/felina-black.jpg', frente: 'img/felina-black-provador.png',
+      medidas: { larguraTotal: LARGURA_FELINA, lente: 53, ponte: 21, haste: 145 } },
+  ];
+
+  document.getElementById('frames').replaceChildren(...ARMACOES.map((a) => {
+    const art = document.createElement('article');
+    art.className = 'frame';
+    art.innerHTML = `<figure><img src="${a.foto}" alt="${a.nome} ${a.cor} sunglasses" loading="lazy"></figure>
+      <h2>${a.nome} · ${a.cor}</h2><p class="sub">Sunglasses</p>
+      <button type="button" class="btn btn-ink" data-provar="${a.id}">Try it on</button>`;
+    return art;
+  }));
+
+  document.addEventListener('click', async (e) => {
+    const botao = e.target.closest('[data-provar]');
+    if (!botao) return;
+    botao.disabled = true;
+    try {
+      const m = await import('/demo/provador.js');
+      m.abrirProvador({
+        titulo: 'Isle of Eden sunglasses', sol: true, idioma: 'en', medidas: {},
+        cores: ARMACOES.map((a) => ({
+          id: a.id, nome: `${a.nome} ${a.cor}`, frente: a.frente, lente: LENTE, medidas: a.medidas, translucido: a.translucido, escuroOpaco: a.escuroOpaco, escurecerHaste: a.escurecerHaste, hasteTranslucida: a.hasteTranslucida,
+          ladoEsquerdo: COM_LADO ? a.lado : undefined,
+        })),
+        inicial: Number(botao.dataset.provar),
+      });
+    } catch (erro) {
+      console.error('Virtual try-on:', erro);
+    } finally {
+      botao.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
