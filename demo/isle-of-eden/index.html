@@ -88,13 +88,15 @@
   // Felina: saía ~5% mais larga e com as pontas de cima ~15% acima do real nas fotos das modelos.
   // Largura total 138 (e não 144) e a frente achatada só um pouco (0,93 na vertical), sem deformar o gatinho.
   const LARGURA_FELINA = Number(Q.get('lf') ?? 138);
+  // Felina assenta 4 mm mais baixo (pedido do dono em 4/12, depois de provar; nas fotos das modelos o aro de baixo do real aparecia abaixo do virtual).
+  const ALTURA_FELINA = Number(Q.get('hf') ?? -4);
   const ARMACOES = [
     { id: 1, nome: 'The Drew', cor: 'Blue', foto: 'img/drew-blue.jpg', frente: 'img/drew-blue-provador.png', lado: 'img/drew-blue-lado.png',
       medidas: { larguraTotal: 152, lente: 53, ponte: 20, haste: 145 }, translucido: T_DREW, escuroOpaco: true, escurecerHaste: ESCURECER_HASTE, hasteTranslucida: HASTE_TRANSL },
     { id: 2, nome: 'Remi', cor: 'Tortoise', foto: 'img/remi-tortoise.jpg', frente: 'img/remi-tortoise-provador.png', lado: 'img/remi-tortoise-lado.png',
       medidas: { larguraTotal: 143, lente: 53, ponte: 20, haste: 145 } },
     { id: 3, nome: 'Felina', cor: 'Black', foto: 'img/felina-black.jpg', frente: 'img/felina-black-provador.png',
-      medidas: { larguraTotal: LARGURA_FELINA, lente: 53, ponte: 21, haste: 145 } },
+      medidas: { larguraTotal: LARGURA_FELINA, lente: 53, ponte: 21, haste: 145 }, altura: ALTURA_FELINA },
   ];
 
   document.getElementById('frames').replaceChildren(...ARMACOES.map((a) => {
@@ -115,7 +117,7 @@
       m.abrirProvador({
         titulo: 'Isle of Eden sunglasses', sol: true, idioma: 'en', medidas: {},
         cores: ARMACOES.map((a) => ({
-          id: a.id, nome: `${a.nome} ${a.cor}`, frente: a.frente, lente: LENTE, medidas: a.medidas, translucido: a.translucido, escuroOpaco: a.escuroOpaco, escurecerHaste: a.escurecerHaste, hasteTranslucida: a.hasteTranslucida,
+          id: a.id, nome: `${a.nome} ${a.cor}`, frente: a.frente, lente: LENTE, medidas: a.medidas, translucido: a.translucido, escuroOpaco: a.escuroOpaco, escurecerHaste: a.escurecerHaste, hasteTranslucida: a.hasteTranslucida, altura: a.altura,
           ladoEsquerdo: COM_LADO ? a.lado : undefined,
         })),
         inicial: Number(botao.dataset.provar),
