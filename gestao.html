@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestão financeira para óticas · conferência do laboratório e DRE | Brotta</title>
+<meta name="description" content="A Brotta confere cada pedido do laboratório contra a ordem de serviço, fecha o DRE do mês e do ano e acompanha o caixa da sua ótica.">
+<meta name="theme-color" content="#F3F0E8">
+<meta property="og:title" content="Gestão financeira para óticas · Brotta">
+<meta property="og:description" content="Conferência do laboratório contra a OS, DRE mensal e do exercício, caixa e margem real de cada lente.">
+<meta property="og:url" content="https://brotta.online/gestao">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sprout" viewBox="0 0 32 32"><path d="M16 29V15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M16 16c0-6.5 4.6-11 11-11 0 6.4-4.5 11-11 11z" fill="currentColor"/><path d="M16 19.5C16 14.6 12.5 11 7.5 11c0 5 3.6 8.5 8.5 8.5z" fill="currentColor" opacity=".55"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 8.4c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.7-.5c.2-.1.4-.1.6 0l1.6.7c.4.2.5.4.5.6v.5c0 .3 0 .6-.5.8-.6.3-1.6.6-2.9 0-1.4-.6-3.4-2.2-4.4-4-.9-1.6-.7-2.5-.4-3z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 11.5h6M9 15h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9.5v5M17 9.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h7.5l8.5 8.5-7.5 7.5L4 11.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><rect x="2.5" y="9" width="8" height="6.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="9" width="8" height="6.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 11.2q1.5-1.2 3 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Brotta, início"><svg><use href="#i-sprout"/></svg>brotta</a>
+    <nav class="pills" aria-label="O que a Brotta faz">
+      <a class="pill" href="/gestao" aria-current="page">Gestão financeira</a>
+      <a class="pill" href="/shopify">Loja online</a>
+      <a class="pill" href="/lentiva">Balcão</a>
+      <a class="pill" href="/vollta">Pós-venda</a>
+    </nav>
+    <div class="nav-right">
+      <a class="pill wa wa-link" data-msg="Olá, Brotta! Quero falar sobre a gestão financeira da minha ótica." href="#"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg class="bars"><use href="#i-bars"/></svg><svg class="x"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="/gestao" aria-current="page">Gestão financeira <svg><use href="#i-arrow"/></svg></a>
+  <a href="/shopify">Loja online <svg><use href="#i-arrow"/></svg></a>
+  <a href="/lentiva">Balcão <svg><use href="#i-arrow"/></svg></a>
+  <a href="/vollta">Pós-venda <svg><use href="#i-arrow"/></svg></a>
+  <a href="/diagnostico">Diagnóstico <svg><use href="#i-arrow"/></svg></a>
+  <a class="btn btn-ink wa-link" data-msg="Olá, Brotta! Quero falar sobre a gestão financeira da minha ótica." href="#"><svg><use href="#i-wa"/></svg> Falar no WhatsApp</a>
+</nav>
+
+<main>
+<section class="p-hero">
+  <canvas id="field" data-mode="drift" aria-hidden="true"></canvas>
+  <div class="wrap grid">
+    <div>
+      <h1>Gestão financeira</h1>
+      <p class="what">A Brotta confere cada pedido do laboratório contra a ordem de serviço, fecha o DRE do mês e do ano e acompanha o caixa da sua ótica. Você recebe os números prontos e decide.</p>
+      <div class="ctas">
+        <a class="btn btn-ink wa-link" data-msg="Olá, Brotta! Quero o diagnóstico da gestão da minha ótica." href="#"><svg><use href="#i-wa"/></svg> Pedir o diagnóstico</a>
+        <a class="btn btn-line" href="#rotina">Ver a rotina do mês <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="meta"><span>Conferência <b>pedido a pedido</b></span><span>DRE <b>do mês e do ano</b></span><span>Reunião <b>todo mês</b></span></p>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar"><b>Conferência · notas do laboratório</b><span class="chip"><i></i>conferido hoje</span></div>
+      <ul class="flow">
+        <li><i></i>OS 4821 · 1.67 antirreflexo<span>confere</span></li>
+        <li class="warn"><i></i>OS 4822 · multifocal<span>cobrada 2 vezes</span></li>
+        <li><i></i>OS 4825 · 1.59 filtro azul<span>confere</span></li>
+        <li class="warn"><i></i>OS 4830 · 1.74 incolor<span>acima da tabela</span></li>
+        <li class="warn"><i></i>Pedido sem número de OS<span>a identificar</span></li>
+      </ul>
+      <p class="fine">Tela ilustrativa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="jam">
+      <h2>O que a gestão destrava</h2>
+      <p>O laboratório cobra o mesmo pedido duas vezes, fatura a lente acima da tabela ou cobra como novo um pedido que era garantia. Sem conferência, isso vira custo e passa despercebido. E sem DRE, a ótica vende bem e não sabe quanto sobra no fim do mês.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="feats">
+      <div><svg><use href="#i-receipt"/></svg><h3>Conferência laboratório x OS</h3><p>Cada nota do laboratório cruzada com a ordem de serviço. Aparecem a cobrança em dobro, o preço acima da tabela, a garantia cobrada e o pedido sem OS.</p></div>
+      <div><svg><use href="#i-chart"/></svg><h3>DRE mensal</h3><p>Receita, custo de lentes e armações, despesas e resultado, por loja e por canal. Pronto na primeira quinzena, com uma reunião para explicar os números.</p></div>
+      <div><svg><use href="#i-calendar"/></svg><h3>DRE do exercício</h3><p>O ano fechado, mês a mês, para comparar com o ano anterior e montar o orçamento do próximo.</p></div>
+      <div><svg><use href="#i-cash"/></svg><h3>Caixa e conciliação</h3><p>Extrato conciliado, contas dos laboratórios lançadas com o vencimento certo e a previsão de caixa das próximas semanas.</p></div>
+      <div><svg><use href="#i-tag"/></svg><h3>Preço das lentes</h3><p>O custo real de cada lente sai da nota do laboratório. Com ele, você vê a margem de cada venda e revisa a tabela a cada trimestre.</p></div>
+      <div><svg><use href="#i-frame"/></svg><h3>Estoque e recebíveis</h3><p>As armações paradas há muito tempo, o giro por marca e o acompanhamento do cartão parcelado e do crediário.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="rotina">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>A rotina do mês.</h2>
+      <p>Datas fixas, para você saber quando cada número chega.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Toda semana</h3><p>Caixa conferido, contas dos laboratórios em dia e as divergências da semana separadas.</p><p class="out">Você recebe <b>o resumo da semana</b></p></li>
+      <li><h3>Dias 1 a 5</h3><p>Coleta das notas, dos extratos e das ordens de serviço do mês que fechou.</p><p class="out">Você só <b>confirma o que faltar</b></p></li>
+      <li><h3>Dias 5 a 8</h3><p>Conferência completa e contestação, com cada laboratório, do que foi cobrado errado.</p><p class="out">Você recebe <b>a lista de contestações</b></p></li>
+      <li><h3>Dias 10 a 12</h3><p>DRE do mês fechado e reunião para olhar os números e decidir os próximos passos.</p><p class="out">Você recebe <b>o DRE e a reunião</b></p></li>
+    </ol>
+    <p class="steps-note"><b>Todo trimestre:</b> revisão de preços e de estoque. <b>Todo ano:</b> DRE do exercício e orçamento do ano seguinte.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="showcase">
+      <div>
+        <h2>Como a gestão começa na sua ótica.</h2>
+        <p>Antes da primeira conferência, a gente monta a base. É feito uma vez e vale para todos os meses seguintes.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Acesso ao sistema da ótica, ao banco e ao e-mail onde chegam as notas.</li>
+          <li><svg><use href="#i-check"/></svg>A tabela de preços de cada laboratório, para saber o que deveria ter sido cobrado.</li>
+          <li><svg><use href="#i-check"/></svg>Uma regra simples para a equipe: o número da OS vai em todo pedido ao laboratório.</li>
+          <li><svg><use href="#i-check"/></svg>Um plano de contas de ótica, para o DRE separar lente, armação, serviço e despesa.</li>
+        </ul>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><b>DRE · novembro</b><span class="chip"><i></i>fechado</span></div>
+        <table class="dre">
+          <tr><td>Receita de vendas</td><td>R$ ••••••</td></tr>
+          <tr><td>(−) Custo das lentes</td><td>R$ •••••</td></tr>
+          <tr><td>(−) Custo das armações</td><td>R$ •••••</td></tr>
+          <tr class="sub"><td>(=) Margem bruta</td><td>R$ •••••</td></tr>
+          <tr><td>(−) Despesas da loja</td><td>R$ •••••</td></tr>
+          <tr class="tot"><td>(=) Resultado do mês</td><td>R$ •••••</td></tr>
+        </table>
+        <p class="fine">Tela ilustrativa. O DRE sai por loja e consolidado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="showcase flip">
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><b>Painel da ótica</b><span class="chip"><i></i>atualizado hoje</span></div>
+        <div class="panel-m">
+          <div class="kpi"><b>214</b><span>OS conferidas no mês</span></div>
+          <div class="kpi"><b>6</b><span>divergências para contestar</span></div>
+        </div>
+        <ul class="flow">
+          <li><i></i>Notas recebidas por e-mail<span>automático</span></li>
+          <li><i></i>Cruzamento com as OS<span>todo dia</span></li>
+          <li class="warn"><i></i>Contestação com o laboratório<span>aguarda o seu ok</span></li>
+        </ul>
+        <p class="fine">Tela ilustrativa.</p>
+      </div>
+      <div>
+        <h2>Um painel da sua ótica que confere tudo, todo dia.</h2>
+        <p>As notas do laboratório chegam num e-mail da Brotta exclusivo da sua ótica. Agentes de IA cruzam cada nota com as ordens de serviço do seu sistema e separam o que não bate. A equipe da Brotta revisa, e você aprova pelo painel.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Nada é pago nem contestado sem o seu ok.</li>
+          <li><svg><use href="#i-check"/></svg>Cada divergência vem com a nota, a OS e o valor que deveria ter sido cobrado.</li>
+          <li><svg><use href="#i-check"/></svg>O painel é só da sua ótica, com acesso da sua equipe e da Brotta.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Vocês substituem o meu contador?<svg><use href="#i-plus"/></svg></summary><p>Não. O contador continua com a contabilidade, os impostos e a folha. A Brotta cuida da gestão do dia a dia: confere o laboratório, concilia o caixa e monta o DRE gerencial, que mostra quanto a ótica ganha de verdade. Quando precisa, a gente conversa com o seu contador.</p></details>
+      <details><summary>Funciona com qualquer laboratório?<svg><use href="#i-plus"/></svg></summary><p>Sim, com todo laboratório que emite nota fiscal eletrônica. Na implantação, a gente carrega a tabela de preços de cada um para saber o que deveria ter sido cobrado.</p></details>
+      <details><summary>Funciona com o sistema da minha ótica?<svg><use href="#i-plus"/></svg></summary><p>A leitura automática das ordens de serviço já funciona com o Olist ERP, o antigo Tiny. Com outros sistemas, a gente começa pelos relatórios que eles exportam e avalia a integração no diagnóstico.</p></details>
+      <details><summary>A minha ótica tem mais de uma loja. Funciona?<svg><use href="#i-plus"/></svg></summary><p>Funciona. A conferência separa os pedidos de cada loja e o DRE sai por loja e consolidado.</p></details>
+      <details><summary>Quem vê os dados da minha ótica?<svg><use href="#i-plus"/></svg></summary><p>Só a sua equipe e a equipe da Brotta. Cada ótica tem um ambiente próprio, e dados de clientes, como receitas, são tratados como dados de saúde, conforme a LGPD.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Quanto a sua ótica <em>paga a mais</em> ao laboratório?</h2>
+    <div class="ctas">
+      <a class="btn btn-ink wa-link" data-msg="Olá, Brotta! Quero o diagnóstico da gestão da minha ótica." href="#"><svg><use href="#i-wa"/></svg> Pedir o diagnóstico</a>
+      <a class="btn btn-line" href="/diagnostico">Como é o diagnóstico <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <p class="note">Três meses de notas bastam para a primeira resposta.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="/"><svg><use href="#i-sprout"/></svg>brotta</a>
+        <p class="tag">Gestão financeira, loja online e balcão para óticas. Feito por quem tem ótica.</p>
+      </div>
+      <div><h4>Para a sua ótica</h4><ul><li><a href="/gestao">Gestão financeira</a></li><li><a href="/shopify">Loja online</a></li><li><a href="/lentiva">Balcão · Lentiva</a></li><li><a href="/vollta">Pós-venda · Vollta</a></li></ul></div>
+      <div><h4>Acesse</h4><ul><li><a href="https://vollta.app" target="_blank" rel="noopener">vollta.app</a></li><li><a href="https://lentiva.app" target="_blank" rel="noopener">lentiva.app</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a class="wa-link" data-msg="Olá, Brotta!" href="#">WhatsApp (11) 91272-8420</a></li><li><a href="/diagnostico">Diagnóstico da ótica</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> Brotta Ecossistema Digital LTDA</span><span>CNPJ 69.959.244/0001-00 · São Paulo, SP</span></div>
+  </div>
+</footer>
+
+<a class="wa-float wa-link" id="waFloat" data-msg="Olá, Brotta! Quero falar sobre a gestão financeira da minha ótica." href="#" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/field.js" defer></script>
+</body>
+</html>

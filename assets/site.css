@@ -295,3 +295,33 @@ footer .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
 .flow li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--rule);border-radius:9px}
 .flow li i{width:8px;height:8px;border-radius:999px;background:var(--broto);flex:none}
 .flow li span{margin-left:auto;color:var(--ink-3);font-size:.9em}
+
+/* ---------- óticas ---------- */
+:root{--alert:#B5502A}
+@media (min-width:901px){.products.four{grid-template-columns:1fr 1fr}.products.four .fig{aspect-ratio:16/9}}
+.flow li.warn i{background:var(--alert)}
+.flow li.warn span{color:var(--alert);font-weight:600}
+.feats.two{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.feats.two{grid-template-columns:1fr}}
+.feats ul{list-style:none;display:grid;gap:10px;margin-top:4px}
+.feats li{display:flex;gap:10px;align-items:start;color:var(--ink-2);font-size:16px}
+.feats li svg{width:18px;height:18px;margin:3px 0 0;flex:none}
+.steps-note{margin-top:22px;font-size:16px;color:var(--ink-3)}
+.steps-note b{color:var(--ink);font-weight:600}
+.addcart.line{background:transparent;color:var(--ink);border:1px solid var(--rule-strong)}
+.dre{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.dre td{padding:9px 0;border-top:1px solid var(--rule)}
+.dre tr:first-child td{border-top:0}
+.dre td:last-child{text-align:right;color:var(--ink-3)}
+.dre .sub td{font-weight:600}
+.dre .tot td{font-weight:700;border-top:2px solid var(--ink)}
+.dre .tot td:last-child{color:var(--broto-ink)}
+.try{border-radius:12px;background:var(--sand);display:grid;place-items:center;padding:14px 12px 6px}
+.try svg{width:100%;max-width:300px}
+.try-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.try-row .seg{margin:0}
+.try-row .addcart{margin:0;padding:9px 16px}
+/* a linha "ilustrativa" dos quadros não herda o texto do .showcase */
+.showcase .mock .fine{margin-top:10px;font-size:.8em;color:var(--ink-3)}
+.showcase .mock .flow{margin-top:10px;gap:6px}
+@media (max-width:900px){.products.four .fig{aspect-ratio:auto}}

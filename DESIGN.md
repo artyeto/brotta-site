@@ -24,6 +24,7 @@ References the owner pinned: anthropic.com (quiet ground, large plain type, pill
 | `--broto-ink` | `#136A34` | green text, hover of primary button |
 | `--broto-soft` | `#DCEBDF` | chip fill |
 | `#5FCB86` | | green on the ink band only |
+| `--alert` | `#B5502A` | a divergence in a mock (dot and label), 4.8:1 on sheet |
 | `--ease` | `cubic-bezier(.16,1,.3,1)` | every transition |
 | `--wrap` / `--gutter` | `1320px` / `clamp(16px,4vw,56px)` | page width |
 | `--sec` | `clamp(64px,8vw,112px)` | section rhythm |
@@ -44,17 +45,17 @@ One face, Schibsted Grotesk (Google Fonts), weights 400 to 800.
 
 ## Components
 
-- **Nav**: fixed 68px bar; logo left, four product pills centre, WhatsApp pill right. Pills: 36px, hairline border, `--sand` on hover, inverted ink when `aria-current="page"`. Bar turns to blurred paper after 12px of scroll. Under 900px the pills move into a full-screen menu behind a round button.
+- **Nav**: fixed 68px bar; logo left, four pills centre (Gestão financeira `/gestao`, Loja online `/shopify`, Balcão `/lentiva`, Pós-venda `/vollta`), WhatsApp pill right. The mobile menu adds Diagnóstico. Pills: 36px, hairline border, `--sand` on hover, inverted ink when `aria-current="page"`. Bar turns to blurred paper after 12px of scroll. Under 900px the pills move into a full-screen menu behind a round button.
 - **Buttons** (`.btn`): 50px pills, 600/16px. `btn-ink`, `btn-line`, `btn-paper` and `btn-ghost` (the last two on the ink band). Press scales to .97.
 - **Banner** (`.banner`): `min-height: clamp(640px,100svh,1100px)`, canvas behind, copy bottom-left (`max-width:720px`), offers strip on a top hairline with four links. Offers hide under 600px.
-- **Products** (`.products`): three columns separated by 1px of `--rule`; each is one link with a sand figure holding a small mock, name, one sentence, arrow.
+- **Products** (`.products`, `.products.four`): three columns, or two by two for the four fronts on the home, separated by 1px of `--rule`; each is one link with a sand figure holding a small mock, name, one sentence, arrow. Under 900px the figure grows to fit its mock.
 - **Ink band** (`.custom .box`): 28px radius block in `--ink` with a two-column from → to list on `rgba(243,240,232,.16)` rules.
 - **Steps** (`.steps`): four columns, 2px ink top rule, no numbers.
 - **Product hero** (`.p-hero`): copy left, mock right, hairline bottom; drift canvas behind.
 - **Feature grid** (`.feats`, `.feats.four`): hairline-separated cells, 26px green icon, h3, one paragraph.
 - **Showcase** (`.showcase`, `.flip`): copy beside a mock with a check list.
 - **FAQ**: `<details>` rows on hairlines, plus icon rotates 45°.
-- **Mocks** (`.mock`, `.mock.sm`): sheet panel, 18px radius, hairline border, soft offset shadow `0 18px 44px -24px`. Inner vocabulary: `.chip`, `.steps-m`, `.bubble`, `.rx`, `.lens-row`, `.shop`, `.kpi`, `.flow`. Every mock carries a `.fine` line saying it is illustrative.
+- **Mocks** (`.mock`, `.mock.sm`): sheet panel, 18px radius, hairline border, soft offset shadow `0 18px 44px -24px`. Inner vocabulary: `.chip`, `.steps-m`, `.bubble`, `.rx`, `.lens-row`, `.shop`, `.kpi`, `.flow` (`li.warn` marks a divergence in `--alert`), `.dre` (a DRE table), `.try` + `.try-row` (the try-on face with the DNP line). Every mock carries a `.fine` line saying it is illustrative.
 - **Footer**: ink, four columns, legal line with CNPJ.
 - **Floating WhatsApp**: 54px ink disc, appears after 80% of the viewport is scrolled.
 
@@ -71,4 +72,4 @@ Selection green on white; focus ring 2px green, 3px offset; caret green; `scroll
 
 ## Pages
 
-`/` home · `/vollta` · `/lentiva` · `/shopify` · `/sob-medida` (includes the diagnosis chooser) · `404.html`. Extensionless links rely on GitHub Pages resolving `name.html`.
+`/` home · `/gestao` · `/shopify` (loja online) · `/lentiva` (balcão) · `/vollta` (pós-venda) · `/diagnostico` (includes the chooser) · `/sob-medida` (redirects to `/diagnostico`) · `404.html` · `/demo/*` (try-on previews for prospects, noindex, not linked). Extensionless links rely on GitHub Pages resolving `name.html`.

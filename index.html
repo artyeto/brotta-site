@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Brotta · Tecnologia para destravar a sua empresa</title>
-<meta name="description" content="A Brotta encontra o gargalo da sua operação e constrói o software que resolve. Vollta, Lentiva, lojas Shopify e sistemas sob medida.">
+<title>Brotta · Gestão e tecnologia para óticas</title>
+<meta name="description" content="A Brotta confere os pedidos do laboratório, fecha o DRE, cria a loja online com provador virtual e equipa o balcão da sua ótica. Feito por quem tem ótica.">
 <meta name="theme-color" content="#F3F0E8">
-<meta property="og:title" content="Brotta · Tecnologia para destravar a sua empresa">
-<meta property="og:description" content="Encontramos o gargalo da sua operação e construímos o software que resolve.">
+<meta property="og:title" content="Brotta · Gestão e tecnologia para óticas">
+<meta property="og:description" content="Conferência do laboratório, DRE, loja online com provador virtual e venda de lentes no balcão. Feito por quem tem ótica.">
 <meta property="og:url" content="https://brotta.online/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,29 +27,31 @@
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor"/></symbol>
   <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
 </svg>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Brotta, início"><svg><use href="#i-sprout"/></svg>brotta</a>
-    <nav class="pills" aria-label="Produtos">
-      <a class="pill" href="/vollta">Vollta</a>
-      <a class="pill" href="/lentiva">Lentiva</a>
-      <a class="pill" href="/shopify">Lojas Shopify</a>
-      <a class="pill" href="/sob-medida">Sob medida</a>
+    <nav class="pills" aria-label="O que a Brotta faz">
+      <a class="pill" href="/gestao">Gestão financeira</a>
+      <a class="pill" href="/shopify">Loja online</a>
+      <a class="pill" href="/lentiva">Balcão</a>
+      <a class="pill" href="/vollta">Pós-venda</a>
     </nav>
     <div class="nav-right">
-      <a class="pill wa wa-link" data-msg="Olá, Brotta! Quero conversar sobre a minha empresa." href="#"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="pill wa wa-link" data-msg="Olá, Brotta! Tenho uma ótica e quero conversar." href="#"><svg><use href="#i-wa"/></svg>WhatsApp</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg class="bars"><use href="#i-bars"/></svg><svg class="x"><use href="#i-x"/></svg></button>
     </div>
   </div>
 </header>
 <nav class="menu" id="menu" aria-label="Menu">
-  <a href="/vollta">Vollta <svg><use href="#i-arrow"/></svg></a>
-  <a href="/lentiva">Lentiva <svg><use href="#i-arrow"/></svg></a>
-  <a href="/shopify">Lojas Shopify <svg><use href="#i-arrow"/></svg></a>
-  <a href="/sob-medida">Sob medida <svg><use href="#i-arrow"/></svg></a>
-  <a class="btn btn-ink wa-link" data-msg="Olá, Brotta! Quero conversar sobre a minha empresa." href="#"><svg><use href="#i-wa"/></svg> Falar no WhatsApp</a>
+  <a href="/gestao">Gestão financeira <svg><use href="#i-arrow"/></svg></a>
+  <a href="/shopify">Loja online <svg><use href="#i-arrow"/></svg></a>
+  <a href="/lentiva">Balcão <svg><use href="#i-arrow"/></svg></a>
+  <a href="/vollta">Pós-venda <svg><use href="#i-arrow"/></svg></a>
+  <a href="/diagnostico">Diagnóstico <svg><use href="#i-arrow"/></svg></a>
+  <a class="btn btn-ink wa-link" data-msg="Olá, Brotta! Tenho uma ótica e quero conversar." href="#"><svg><use href="#i-wa"/></svg> Falar no WhatsApp</a>
 </nav>
 
 <main>
@@ -57,44 +59,59 @@
   <canvas id="field" data-mode="sprout" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="banner-copy">
-      <h1 class="rise">Tecnologia para destravar a sua empresa.</h1>
-      <p class="lede rise d1">A Brotta encontra o ponto em que a sua operação trava e constrói o software que resolve. Com produtos prontos ou feitos sob medida.</p>
+      <h1 class="rise">Gestão e tecnologia para óticas.</h1>
+      <p class="lede rise d1">A Brotta confere os pedidos do laboratório, fecha o DRE da sua ótica, cria a loja online com provador virtual e equipa o balcão para vender lente. Tudo feito por quem também tem ótica.</p>
       <div class="ctas rise d2">
-        <a class="btn btn-ink wa-link" data-msg="Olá, Brotta! Quero contar o gargalo da minha empresa." href="#"><svg><use href="#i-wa"/></svg> Falar no WhatsApp</a>
-        <a class="btn btn-line" href="#produtos">Ver produtos <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ink wa-link" data-msg="Olá, Brotta! Tenho uma ótica e quero o diagnóstico." href="#"><svg><use href="#i-wa"/></svg> Pedir o diagnóstico</a>
+        <a class="btn btn-line" href="#frentes">Ver o que fazemos <svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <nav class="offers" aria-label="O que a Brotta faz">
-      <a href="/vollta"><span><b>Vollta</b> · pós-venda automático</span><svg><use href="#i-arrow"/></svg></a>
-      <a href="/lentiva"><span><b>Lentiva</b> · venda de lentes</span><svg><use href="#i-arrow"/></svg></a>
-      <a href="/shopify"><span><b>Lojas Shopify</b> · e-commerce</span><svg><use href="#i-arrow"/></svg></a>
-      <a href="/sob-medida"><span><b>Sob medida</b> · o seu gargalo</span><svg><use href="#i-arrow"/></svg></a>
+    <nav class="offers" aria-label="Frentes da Brotta">
+      <a href="/gestao"><span><b>Gestão</b> · conferência e DRE</span><svg><use href="#i-arrow"/></svg></a>
+      <a href="/shopify"><span><b>Loja online</b> · provador virtual</span><svg><use href="#i-arrow"/></svg></a>
+      <a href="/lentiva"><span><b>Balcão</b> · venda de lentes</span><svg><use href="#i-arrow"/></svg></a>
+      <a href="/vollta"><span><b>Pós-venda</b> · no WhatsApp</span><svg><use href="#i-arrow"/></svg></a>
     </nav>
   </div>
 </section>
 
-<section class="sec" id="produtos">
+<section class="sec" id="frentes">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Produtos que nasceram dentro de uma operação real.</h2>
-      <p>Cada um resolve um ponto que trava o dia a dia de uma empresa. Funcionam sozinhos e se conectam quando faz sentido.</p>
+      <h2>Tudo o que a sua ótica precisa, do laboratório ao balcão.</h2>
+      <p>Cada frente resolve um ponto que trava o dia a dia da ótica. Dá para começar por uma e somar as outras quando fizer sentido.</p>
     </div>
-    <div class="products">
-      <a class="prod" href="/vollta">
+    <div class="products four">
+      <a class="prod" href="/gestao">
         <div class="fig" aria-hidden="true">
           <div class="mock sm">
-            <div class="mock-bar"><b>Pedido #4821</b><span class="chip"><i></i>automático</span></div>
-            <ol class="steps-m">
-              <li><span class="dot"><svg><use href="#i-check"/></svg></span><div><strong>Pagamento aprovado</strong><span>Mensagem enviada</span></div><time>09:12</time></li>
-              <li><span class="dot"><svg><use href="#i-check"/></svg></span><div><strong>Enviado</strong><span>Rastreio no WhatsApp</span></div><time>16:05</time></li>
-              <li><span class="dot"><svg><use href="#i-check"/></svg></span><div><strong>Avaliação recebida</strong><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></div><time>+3 dias</time></li>
-            </ol>
+            <div class="mock-bar"><b>Notas do laboratório</b><span class="chip"><i></i>conferido hoje</span></div>
+            <ul class="flow">
+              <li><i></i>OS 4821 · 1.67 antirreflexo<span>confere</span></li>
+              <li class="warn"><i></i>OS 4822 · multifocal<span>cobrada 2 vezes</span></li>
+              <li class="warn"><i></i>OS 4830 · 1.74 incolor<span>acima da tabela</span></li>
+            </ul>
           </div>
         </div>
         <div class="txt">
-          <h2>Vollta <small>Pós-venda para lojas</small></h2>
-          <p>Avisa o cliente no WhatsApp a cada etapa do pedido e pede a avaliação. A equipe para de responder "cadê meu pedido?".</p>
-          <span class="arrow">Conhecer o Vollta <svg><use href="#i-arrow"/></svg></span>
+          <h2>Gestão financeira <small>Conferência, DRE e caixa</small></h2>
+          <p>Cada nota do laboratório conferida contra a ordem de serviço. DRE do mês e do ano, caixa conciliado e a margem real de cada lente.</p>
+          <span class="arrow">Ver a gestão <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="prod" href="/shopify">
+        <div class="fig" aria-hidden="true">
+          <div class="mock sm">
+            <div class="shop">
+              <div class="shop-img"><svg viewBox="0 0 200 80"><g fill="none" stroke="#15140F" stroke-width="5" stroke-linecap="round"><rect x="14" y="22" width="70" height="44" rx="20"/><rect x="116" y="22" width="70" height="44" rx="20"/><path d="M84 36 Q100 26 116 36"/><path d="M14 30 L2 24M186 30 L198 24"/></g><g fill="#1C8C47" opacity=".12"><rect x="17" y="25" width="64" height="38" rx="17"/><rect x="119" y="25" width="64" height="38" rx="17"/></g></svg></div>
+              <div><b class="name">Armação Aurora</b><p class="sub">Acetato · Mel</p><div class="seg"><span class="on">Grau</span><span>Sol</span></div><div class="addcart line">Provar na câmera</div><div class="addcart">Escolher a lente</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="txt">
+          <h2>Loja online <small>Shopify com provador virtual</small></h2>
+          <p>Loja Shopify feita para ótica. O cliente prova a armação pela câmera, escolhe a lente na página do produto e mede a DNP em casa.</p>
+          <span class="arrow">Ver a loja online <svg><use href="#i-arrow"/></svg></span>
         </div>
       </a>
       <a class="prod" href="/lentiva">
@@ -107,24 +124,26 @@
           </div>
         </div>
         <div class="txt">
-          <h2>Lentiva <small>Venda de lentes para óticas</small></h2>
-          <p>O consultor compara lentes na hora e mostra ao cliente a diferença entre elas. A venda fica mais rápida e mais segura.</p>
+          <h2>Balcão <small>Lentiva para vender lente</small></h2>
+          <p>O consultor compara lentes na tela, mostra ao cliente a diferença de espessura e tratamento e mede a DNP pela foto.</p>
           <span class="arrow">Conhecer a Lentiva <svg><use href="#i-arrow"/></svg></span>
         </div>
       </a>
-      <a class="prod" href="/shopify">
+      <a class="prod" href="/vollta">
         <div class="fig" aria-hidden="true">
           <div class="mock sm">
-            <div class="shop">
-              <div class="shop-img"><svg viewBox="0 0 200 80"><g fill="none" stroke="#15140F" stroke-width="5" stroke-linecap="round"><rect x="14" y="22" width="70" height="44" rx="20"/><rect x="116" y="22" width="70" height="44" rx="20"/><path d="M84 36 Q100 26 116 36"/><path d="M14 30 L2 24M186 30 L198 24"/></g><g fill="#1C8C47" opacity=".12"><rect x="17" y="25" width="64" height="38" rx="17"/><rect x="119" y="25" width="64" height="38" rx="17"/></g></svg></div>
-              <div><b class="name">Armação Aurora</b><p class="sub">Acetato · Mel</p><div class="seg"><span class="on">Grau</span><span>Sol</span></div><div class="addcart">Adicionar</div></div>
-            </div>
+            <div class="mock-bar"><b>Pedido #4821</b><span class="chip"><i></i>automático</span></div>
+            <ol class="steps-m">
+              <li><span class="dot"><svg><use href="#i-check"/></svg></span><div><strong>Pagamento aprovado</strong><span>Mensagem enviada</span></div><time>09:12</time></li>
+              <li><span class="dot"><svg><use href="#i-check"/></svg></span><div><strong>Enviado</strong><span>Rastreio no WhatsApp</span></div><time>16:05</time></li>
+              <li><span class="dot"><svg><use href="#i-check"/></svg></span><div><strong>Avaliação recebida</strong><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></div><time>+3 dias</time></li>
+            </ol>
           </div>
         </div>
         <div class="txt">
-          <h2>Lojas Shopify <small>E-commerce sob medida</small></h2>
-          <p>Lojas virtuais feitas para o produto que você vende, com migração de plataforma incluída. Caso Artyeto: Vnda para Shopify.</p>
-          <span class="arrow">Ver como fazemos <svg><use href="#i-arrow"/></svg></span>
+          <h2>Pós-venda <small>Vollta no WhatsApp</small></h2>
+          <p>O cliente recebe no WhatsApp cada etapa do pedido e, no fim, o convite para avaliar. A equipe para de responder "cadê meu pedido?".</p>
+          <span class="arrow">Conhecer o Vollta <svg><use href="#i-arrow"/></svg></span>
         </div>
       </a>
     </div>
@@ -133,31 +152,32 @@
 
 <section class="sec why" id="por-que" style="padding-top:0">
   <div class="wrap">
-    <p class="big">Brotar é crescer a partir do que já existe. <span class="dim">Sua empresa já tem clientes, equipe e um jeito de vender. Quase sempre, o que falta é tirar do caminho o que prende tudo isso.</span></p>
+    <p class="big">Ótica perde dinheiro nos detalhes. <span class="dim">Um pedido que o laboratório cobra duas vezes, uma lente faturada acima da tabela, uma margem que ninguém sabe dizer qual é. A Brotta cuida desses detalhes para você cuidar do cliente.</span></p>
     <div class="beliefs">
-      <div><h3>Primeiro o gargalo, depois a tela.</h3><p>Antes de desenhar qualquer sistema, a gente olha a operação e encontra onde o tempo e o dinheiro escorrem.</p></div>
-      <div><h3>Feito para quem está no balcão.</h3><p>A equipe usa sem treinamento longo, na linguagem do seu mercado.</p></div>
-      <div><h3>Conversa com o que você já usa.</h3><p>Loja, ERP, WhatsApp. Cada produto se liga ao resto e a empresa cresce sem recomeçar do zero.</p></div>
+      <div><h3>Feito por quem tem ótica.</h3><p>A Brotta nasceu dentro da Artyeto, ótica com loja física e online em São Paulo. Cada serviço rodou primeiro na nossa própria operação.</p></div>
+      <div><h3>Você decide, a gente faz o trabalho.</h3><p>Conferir nota, conciliar extrato e montar o DRE é com a Brotta. Você recebe o resultado e aprova o que precisa da sua aprovação.</p></div>
+      <div><h3>Conversa com o que você já usa.</h3><p>Sistema da ótica, banco, laboratórios e WhatsApp. A gente parte do que já existe e não obriga ninguém a trocar de sistema.</p></div>
     </div>
   </div>
 </section>
 
-<section class="custom" id="sob-medida">
+<section class="custom" id="problemas">
   <div class="wrap">
     <div class="box">
       <div>
-        <h2>Seu gargalo não está no catálogo? <em>A gente constrói.</em></h2>
-        <p class="lead">Painéis, integrações e automações feitos para o jeito que a sua empresa funciona.</p>
+        <h2>Conhece algum destes? <em>A gente resolve.</em></h2>
+        <p class="lead">Cada um tem uma frente da Brotta cuidando dele, todo mês.</p>
         <div class="ctas">
-          <a class="btn btn-paper wa-link" data-msg="Olá, Brotta! Preciso de um sistema sob medida." href="#"><svg><use href="#i-wa"/></svg> Contar o meu caso</a>
-          <a class="btn btn-ghost" href="/sob-medida">Como funciona <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-paper wa-link" data-msg="Olá, Brotta! Tenho uma ótica e quero contar o meu caso." href="#"><svg><use href="#i-wa"/></svg> Contar o meu caso</a>
+          <a class="btn btn-ghost" href="/diagnostico">Como é o diagnóstico <svg><use href="#i-arrow"/></svg></a>
         </div>
       </div>
       <ul class="jams">
-        <li><span class="from">Planilha que só uma pessoa entende</span><svg><use href="#i-arrow"/></svg><span class="to">Painel com os números certos, para toda a equipe</span></li>
-        <li><span class="from">Sistemas que não se falam</span><svg><use href="#i-arrow"/></svg><span class="to">Loja, ERP e estoque integrados, sem digitar duas vezes</span></li>
-        <li><span class="from">Atendimento no improviso</span><svg><use href="#i-arrow"/></svg><span class="to">Mensagens automáticas no momento certo de cada cliente</span></li>
-        <li><span class="from">Decisão no escuro</span><svg><use href="#i-arrow"/></svg><span class="to">Relatórios que mostram onde a empresa ganha e perde</span></li>
+        <li><span class="from">Nota do laboratório que ninguém confere</span><svg><use href="#i-arrow"/></svg><span class="to">Cada pedido cruzado com a OS, toda semana</span></li>
+        <li><span class="from">DRE que chega tarde, ou nunca chega</span><svg><use href="#i-arrow"/></svg><span class="to">DRE do mês pronto na primeira quinzena, com reunião</span></li>
+        <li><span class="from">Margem de lente no chute</span><svg><use href="#i-arrow"/></svg><span class="to">Custo de cada lente pela nota e preço revisto a cada trimestre</span></li>
+        <li><span class="from">Site que não vende armação de grau</span><svg><use href="#i-arrow"/></svg><span class="to">Loja com provador virtual e escolha da lente</span></li>
+        <li><span class="from">Orçamento de lente demorado</span><svg><use href="#i-arrow"/></svg><span class="to">Lentes comparadas na tela, na frente do cliente</span></li>
       </ul>
     </div>
   </div>
@@ -166,25 +186,38 @@
 <section class="sec" id="como" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Como um projeto acontece.</h2>
-      <p>Quatro etapas curtas. Você sabe o que está sendo feito e o que muda na operação a cada passo.</p>
+      <h2>Como começa.</h2>
+      <p>Quatro etapas. Você sabe o que está sendo feito e o que muda na ótica a cada passo.</p>
     </div>
     <ol class="steps">
-      <li><h3>Diagnóstico</h3><p>Conversamos com quem opera e encontramos o ponto que mais trava.</p><p class="out">Você recebe <b>o mapa do gargalo</b></p></li>
-      <li><h3>Desenho</h3><p>Propomos a solução, com escopo, prazo e investimento antes de qualquer código.</p><p class="out">Você recebe <b>a proposta e o protótipo</b></p></li>
-      <li><h3>Construção</h3><p>Entregas curtas, testadas com a sua equipe no uso real.</p><p class="out">Você recebe <b>o sistema funcionando</b></p></li>
-      <li><h3>Evolução</h3><p>Acompanhamos os resultados e ajustamos. Destravou um ponto, vamos ao próximo.</p><p class="out">Você recebe <b>uma operação que cresce</b></p></li>
+      <li><h3>Diagnóstico</h3><p>Você envia três meses de notas do laboratório, as ordens de serviço e o extrato. A gente confere tudo.</p><p class="out">Você recebe <b>o mapa das perdas</b></p></li>
+      <li><h3>Implantação</h3><p>Acessos, tabela de preço de cada laboratório e a regra do número da OS em todo pedido.</p><p class="out">Você recebe <b>a rotina montada</b></p></li>
+      <li><h3>Rotina</h3><p>Conferência toda semana, DRE todo mês e uma reunião para olhar os números juntos.</p><p class="out">Você recebe <b>os números prontos</b></p></li>
+      <li><h3>Evolução</h3><p>Com a casa em ordem, entram a loja online, o balcão e o pós-venda, quando fizerem sentido.</p><p class="out">Você recebe <b>uma ótica que cresce</b></p></li>
     </ol>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Vocês substituem o meu contador?<svg><use href="#i-plus"/></svg></summary><p>Não. O contador continua com a contabilidade, os impostos e a folha. A Brotta cuida da gestão do dia a dia: confere o laboratório, concilia o caixa e monta o DRE gerencial, que mostra quanto a ótica ganha de verdade. Quando precisa, a gente conversa com o seu contador.</p></details>
+      <details><summary>Preciso contratar todas as frentes?<svg><use href="#i-plus"/></svg></summary><p>Não. Cada frente funciona sozinha. O diagnóstico mostra por qual faz mais sentido começar.</p></details>
+      <details><summary>Funciona com o sistema que a minha ótica já usa?<svg><use href="#i-plus"/></svg></summary><p>A leitura automática das ordens de serviço já funciona com o Olist ERP, o antigo Tiny. Com outros sistemas, a gente começa pelos relatórios que eles exportam e avalia a integração no diagnóstico.</p></details>
+      <details><summary>Quanto custa?<svg><use href="#i-plus"/></svg></summary><p>Depende das frentes e do número de lojas. Depois do diagnóstico, você recebe a proposta com o investimento de cada frente, antes de decidir qualquer coisa.</p></details>
+    </div>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap">
-    <h2>Qual gargalo a gente <em>destrava</em> primeiro?</h2>
+    <h2>Quanto a sua ótica <em>perde</em> sem perceber?</h2>
     <div class="ctas">
-      <a class="btn btn-ink wa-link" data-msg="Olá, Brotta! Quero destravar a minha empresa." href="#"><svg><use href="#i-wa"/></svg> Falar no WhatsApp</a>
+      <a class="btn btn-ink wa-link" data-msg="Olá, Brotta! Tenho uma ótica e quero o diagnóstico." href="#"><svg><use href="#i-wa"/></svg> Pedir o diagnóstico</a>
+      <a class="btn btn-line" href="/diagnostico">Como funciona <svg><use href="#i-arrow"/></svg></a>
     </div>
-    <p class="note">Conversa direta com quem constrói. Sem formulário.</p>
+    <p class="note">Conversa direta com quem tem ótica. Sem formulário.</p>
   </div>
 </section>
 </main>
@@ -194,17 +227,17 @@
     <div class="top">
       <div>
         <a class="logo" href="/"><svg><use href="#i-sprout"/></svg>brotta</a>
-        <p class="tag">Software para resolver o gargalo da sua empresa e ajudar ela a evoluir.</p>
+        <p class="tag">Gestão financeira, loja online e balcão para óticas. Feito por quem tem ótica.</p>
       </div>
-      <div><h4>Produtos</h4><ul><li><a href="/vollta">Vollta</a></li><li><a href="/lentiva">Lentiva</a></li><li><a href="/shopify">Lojas Shopify</a></li><li><a href="/sob-medida">Sob medida</a></li></ul></div>
+      <div><h4>Para a sua ótica</h4><ul><li><a href="/gestao">Gestão financeira</a></li><li><a href="/shopify">Loja online</a></li><li><a href="/lentiva">Balcão · Lentiva</a></li><li><a href="/vollta">Pós-venda · Vollta</a></li></ul></div>
       <div><h4>Acesse</h4><ul><li><a href="https://vollta.app" target="_blank" rel="noopener">vollta.app</a></li><li><a href="https://lentiva.app" target="_blank" rel="noopener">lentiva.app</a></li></ul></div>
-      <div><h4>Contato</h4><ul><li><a class="wa-link" data-msg="Olá, Brotta!" href="#">WhatsApp (11) 91272-8420</a></li><li><a href="/#como">Como trabalhamos</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a class="wa-link" data-msg="Olá, Brotta!" href="#">WhatsApp (11) 91272-8420</a></li><li><a href="/diagnostico">Diagnóstico da ótica</a></li></ul></div>
     </div>
     <div class="legal"><span>© <span id="yr">2026</span> Brotta Ecossistema Digital LTDA</span><span>CNPJ 69.959.244/0001-00 · São Paulo, SP</span></div>
   </div>
 </footer>
 
-<a class="wa-float wa-link" id="waFloat" data-msg="Olá, Brotta!" href="#" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<a class="wa-float wa-link" id="waFloat" data-msg="Olá, Brotta! Tenho uma ótica e quero conversar." href="#" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
 <script src="/assets/site.js" defer></script>
 <script src="/assets/field.js" defer></script>
