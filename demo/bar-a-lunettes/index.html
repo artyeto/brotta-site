@@ -64,7 +64,7 @@
 
   <section class="wrap notes">
     <p data-t="nota1"><strong>Private by design.</strong> The camera image is processed only on the device. Nothing is sent or saved.</p>
-    <p data-t="nota2"><strong>Approximate size.</strong> Frame sizes use standard measurements until we receive yours (lens width, bridge, temple length and total width).</p>
+    <p data-t="nota2"><strong>Real width.</strong> Each frame uses the total width you sent: Brunelle 145 mm, Genest 140 mm, Kova 132 mm.</p>
     <p data-t="nota3"><strong>Best on a phone.</strong> Open this page on your phone and allow the camera. On a computer you can upload a photo.</p>
   </section>
 </main>
@@ -77,7 +77,7 @@
 </footer>
 
 <script type="module">
-  // Medidas provisórias até a loja informar as reais (lente, ponte, haste, largura total, em mm).
+  // Lente, ponte e haste ainda são medidas-padrão (mm). A largura total de cada armação veio da loja (Marie, 6/12/2026).
   const MEDIDAS = { larguraTotal: 140, lente: 50, ponte: 20, haste: 145, plaquetas: false }; // plaquetas: a ponte de acetato apoia direto no nariz
   // Acetato translúcido (Blu e Cur): quanto da pele aparece pela frente, de 0 (opaco) a 0,9.
   // Altura inicial (mm, negativo = mais baixo): o motor põe a parte de baixo da ponte 2 mm acima da linha das pupilas;
@@ -86,16 +86,17 @@
   const TRANSLUCIDO = Number(new URLSearchParams(location.search).get('t') ?? 0.2);
   // medidas de cada armação somam-se às MEDIDAS; alturaHaste (mm): a haste genérica fica fina como a real
   const ARMACOES = [
-    { id: 1, nome: 'Brunelle', cor: 'Blu', foto: 'img/brunelle-blu.jpg', frente: 'img/brunelle-blu-provador.png', medidas: { alturaHaste: 7 } },
-    { id: 2, nome: 'Genest', cor: 'Blu', foto: 'img/genest-blu.jpg', frente: 'img/genest-blu-provador.png', medidas: { alturaHaste: 7 } },
-    { id: 3, nome: 'Asselin', cor: 'Cur', foto: 'img/asselin-cur.jpg', frente: 'img/asselin-cur-provador.png', medidas: { alturaHaste: 7 } },
+    { id: 1, nome: 'Brunelle', cor: 'Blu', foto: 'img/brunelle-blu.jpg', frente: 'img/brunelle-blu-provador.png', medidas: { alturaHaste: 7, larguraTotal: 145 } },
+    { id: 2, nome: 'Genest', cor: 'Blu', foto: 'img/genest-blu.jpg', frente: 'img/genest-blu-provador.png', medidas: { alturaHaste: 7, larguraTotal: 140 } },
+    // Kova Sco no lugar da Asselin, que a loja não tem em estoque (pedido da Marie, 6/12/2026)
+    { id: 3, nome: 'Kova', cor: 'Sco', foto: 'img/kova-sco.jpg', frente: 'img/kova-sco-provador.png', medidas: { alturaHaste: 7, larguraTotal: 132 } },
   ];
   const T = {
     en: {
       titulo: 'Virtual try-on preview for Bar à lunettes',
       lede: 'Three frames from the Marie-Sophie Dion collection, built from the front photos already on your site. Try them with your phone camera or with a photo.',
       nota1: '<strong>Private by design.</strong> The camera image is processed only on the device. Nothing is sent or saved.',
-      nota2: '<strong>Approximate size.</strong> Frame sizes use standard measurements until we receive yours (lens width, bridge, temple length and total width).',
+      nota2: '<strong>Real width.</strong> Each frame uses the total width you sent: Brunelle 145 mm, Genest 140 mm, Kova 132 mm.',
       nota3: '<strong>Best on a phone.</strong> Open this page on your phone and allow the camera. On a computer you can upload a photo.',
       rodape: 'Prepared for Bar à lunettes by Brotta.', provar: 'Try it on', colecao: 'Marie-Sophie Dion',
     },
@@ -103,7 +104,7 @@
       titulo: "Aperçu de l'essayage virtuel pour Bar à lunettes",
       lede: 'Trois montures de la collection Marie-Sophie Dion, préparées à partir des photos de face déjà présentes sur votre site. Essayez-les avec la caméra de votre téléphone ou avec une photo.',
       nota1: "<strong>Confidentiel.</strong> L'image de la caméra est traitée uniquement sur l'appareil. Rien n'est envoyé ni enregistré.",
-      nota2: '<strong>Taille approximative.</strong> Les montures utilisent des mesures standards en attendant les vôtres (largeur du verre, pont, longueur des branches et largeur totale).',
+      nota2: '<strong>Largeur réelle.</strong> Chaque monture utilise la largeur totale que vous nous avez envoyée : Brunelle 145 mm, Genest 140 mm, Kova 132 mm.',
       nota3: "<strong>Idéal sur téléphone.</strong> Ouvrez cette page sur votre téléphone et autorisez la caméra. Sur ordinateur, vous pouvez utiliser une photo.",
       rodape: 'Préparé pour Bar à lunettes par Brotta.', provar: 'Essayer', colecao: 'Marie-Sophie Dion',
     },
