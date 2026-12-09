@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virtual try-on for eyewear stores on Shopify | Brotta</title>
+<meta name="description" content="Try the frames on your own face with your phone camera. A virtual try-on for eyewear stores on Shopify, built from your front product photos, paid once.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F0E8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .t-nav { position: sticky; top: 0; z-index: 10; background: rgba(243,240,232,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--rule); }
+  .t-nav .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .t-nav .btn { height: 40px; padding: 0 18px; font-size: 15px; }
+  .t-hero { padding: clamp(40px, 7vw, 88px) 0 clamp(28px, 4vw, 44px); }
+  .t-hero h1 { font: 800 clamp(40px, 6vw, 84px)/0.96 var(--font); letter-spacing: -0.047em; margin: 0 0 20px; max-width: 13ch; }
+  .t-hero p { font: 400 clamp(18px, 1.6vw, 21px)/1.45 var(--font); color: var(--ink-2); margin: 0; max-width: 50ch; }
+  .frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding-bottom: var(--sec); }
+  .frame { background: var(--sheet); border: 1px solid var(--rule); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .frame figure { margin: 0; aspect-ratio: 4 / 3; border-radius: 12px; background: #fff; overflow: hidden; }
+  .frame figure img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s var(--ease); }
+  .frame .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .frame h2 { font: 700 22px/1.2 var(--font); margin: 0; letter-spacing: -0.01em; }
+  .frame .sub { font-size: 15px; color: var(--ink-3); margin: 0; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .swatches button { font: 500 14px/1 var(--font); color: var(--ink-2); background: transparent; border: 1px solid var(--rule-strong); border-radius: 999px; height: 32px; padding: 0 12px; cursor: pointer; }
+  .swatches button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .frame .btn { justify-content: center; width: 100%; margin-top: auto; }
+  #price, #frames { scroll-margin-top: 80px; }
+  .t-sec { border-top: 1px solid var(--rule); padding: var(--sec) 0; }
+  .t-sec h2 { font: 700 clamp(30px, 3.6vw, 52px)/1.04 var(--font); letter-spacing: -0.035em; margin: 0 0 clamp(28px, 4vw, 48px); max-width: 20ch; }
+  .cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+  .cells > div { padding: 28px 28px 8px 0; }
+  .cells h3 { font: 700 21px/1.2 var(--font); margin: 0 0 10px; }
+  .cells p { margin: 0; color: var(--ink-2); font-size: 17px; line-height: 1.5; max-width: 38ch; }
+  .price { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .price > div { background: var(--sheet); border: 1px solid var(--rule); border-radius: 18px; padding: 26px; }
+  .price .v { font: 800 clamp(34px, 3.4vw, 46px)/1 var(--font); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 0 0 10px; }
+  .price .v small { font-size: .45em; font-weight: 600; letter-spacing: 0; color: var(--ink-3); margin-right: 4px; }
+  .price p { margin: 0; color: var(--ink-2); }
+  .price .first { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .price .first p, .price .first .v small { color: rgba(243,240,232,.78); }
+  .price-note { margin: 22px 0 0; color: var(--ink-2); max-width: 60ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-end; justify-content: space-between; }
+  .cta p { margin: 0; color: var(--ink-2); font-size: 19px; line-height: 1.45; max-width: 52ch; }
+  .cta h2 { margin-bottom: 16px; }
+  .t-foot { background: var(--ink); color: var(--paper); padding: 28px 0; font-size: 15px; }
+  .t-foot .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+  .t-foot a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sprout" viewBox="0 0 32 32"><path d="M16 29V15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M16 16c0-6.5 4.6-11 11-11 0 6.4-4.5 11-11 11z" fill="currentColor"/><path d="M16 19c0-4.6-3.3-7.8-7.8-7.8 0 4.5 3.2 7.8 7.8 7.8z" fill="currentColor" opacity=".55"/></symbol>
+</svg>
+
+<header class="t-nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Brotta"><svg><use href="#i-sprout"/></svg>brotta</a>
+    <a class="btn btn-line" href="#price">Price</a>
+  </div>
+</header>
+
+<main>
+  <section class="t-hero">
+    <div class="wrap">
+      <h1>Try the frames on your own face</h1>
+      <p>These frames are from Artyeto, a Brazilian acetate eyewear brand that uses this try-on on its Shopify store. Open this page on your phone, tap “Try it on” and allow the camera. On a computer you can upload a photo.</p>
+    </div>
+  </section>
+
+  <section class="wrap frames" id="frames" aria-label="Frames"></section>
+
+  <section class="t-sec">
+    <div class="wrap">
+      <h2>Built from the photos you already have</h2>
+      <div class="cells">
+        <div><h3>Your front photos</h3><p>Each colourway is built from the front product photo on your site, with the lens, bridge and temple sizes from the product page. No photoshoot and no 3D model.</p></div>
+        <div><h3>On your product page</h3><p>The button sits on the product photo in your own Shopify theme. Shoppers switch colours inside the try-on and can save a photo with the frame.</p></div>
+        <div><h3>Private</h3><p>The camera image is processed on the shopper’s phone. Nothing is sent or saved.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="t-sec" id="price">
+    <div class="wrap">
+      <h2>One price, paid once, no monthly fee</h2>
+      <div class="price">
+        <div><p class="v"><small>US$</small>690</p><p>Installation on your theme, including the first 10 colourways.</p></div>
+        <div><p class="v"><small>US$</small>290</p><p>Each additional block of 10 colourways, whenever you add new frames.</p></div>
+        <div class="first"><p class="v">30% off</p><p>On your first order: US$ 483 for the installation and US$ 203 per extra block.</p></div>
+      </div>
+      <p class="price-note">For example, a store with 50 colourways pays US$ 1,295 on its first order. We install it on an unpublished copy of your theme first, so you see it on your own product pages before it goes live.</p>
+    </div>
+  </section>
+
+  <section class="t-sec">
+    <div class="wrap cta">
+      <div>
+        <h2>See it with your own frames</h2>
+        <p>Send us the link to your store and the frames you would like to see. We will prepare a free preview so you can try them on your face before deciding.</p>
+      </div>
+      <a class="btn btn-ink" href="mailto:brotta.saas@gmail.com?subject=Try-on%20preview%20for%20our%20store">Ask for a preview</a>
+    </div>
+  </section>
+</main>
+
+<footer class="t-foot">
+  <div class="wrap">
+    <span>Brotta · virtual try-on for eyewear stores on Shopify</span>
+    <span><a href="mailto:brotta.saas@gmail.com">brotta.saas@gmail.com</a> · <a href="https://brotta.online">brotta.online</a></span>
+  </div>
+</footer>
+
+<script type="module">
+  // Armações da Artyeto, com as mesmas fotos, medidas e lentes do provador da loja (dez/2026).
+  const ARMACOES = [{"nome": "Verano", "sol": true, "altura": 0, "medidas": {"larguraTotal": 144, "lente": 52, "ponte": 20, "haste": 145}, "cores": [{"en": "Brown Gradient", "lente": "#7a5244 > #f3f3f1", "frente": "img/verano-brown-gradient-frente.png", "foto": "img/verano-brown-gradient.jpg"}, {"en": "Black", "lente": "Amarela", "frente": "img/verano-black-frente.png", "foto": "img/verano-black.jpg"}, {"en": "Olive", "lente": "#714532 > #d3c7bb", "frente": "img/verano-olive-frente.png", "foto": "img/verano-olive.jpg"}]}, {"nome": "Félix", "sol": true, "altura": 4, "medidas": {"larguraTotal": 145, "lente": 50, "ponte": 23, "haste": 150}, "cores": [{"en": "Tortoise Blue", "frente": "img/felix-tortoise-blue-frente.png", "foto": "img/felix-tortoise-blue.jpg"}, {"en": "Matte Tortoise Cyrus", "lente": "#583f32 > #a89f90", "frente": "img/felix-matte-tortoise-cyrus-frente.png", "foto": "img/felix-matte-tortoise-cyrus.jpg"}, {"en": "Olive", "frente": "img/felix-olive-frente.png", "foto": "img/felix-olive.jpg"}]}, {"nome": "Bruma", "sol": true, "altura": 0, "medidas": {"larguraTotal": 144, "lente": 51, "ponte": 19, "haste": 145}, "cores": [{"en": "Tortoise Cyrus / Honey", "lente": "#673421 > #bda591", "frente": "img/bruma-tortoise-cyrus-honey-frente.png", "lado": "img/bruma-tortoise-cyrus-honey-lado-e.png", "ladoD": "img/bruma-tortoise-cyrus-honey-lado-d.png", "foto": "img/bruma-tortoise-cyrus-honey.jpg"}, {"en": "Olive", "lente": "#7a4629 > #d4bfa4", "frente": "img/bruma-olive-frente.png", "foto": "img/bruma-olive.jpg"}, {"en": "Brown Gradient", "lente": "#6f4030 > #cebcae", "frente": "img/bruma-brown-gradient-frente.png", "foto": "img/bruma-brown-gradient.jpg"}]}, {"nome": "Bonete", "sol": false, "altura": 0, "medidas": {"larguraTotal": 138, "lente": 49, "ponte": 22, "haste": 145}, "cores": [{"en": "Tortoise Blue", "frente": "img/bonete-tortoise-blue-frente.png", "foto": "img/bonete-tortoise-blue.jpg"}, {"en": "Burgundy", "frente": "img/bonete-burgundy-frente.png", "foto": "img/bonete-burgundy.jpg"}, {"en": "Olive", "frente": "img/bonete-olive-frente.png", "foto": "img/bonete-olive.jpg"}]}, {"nome": "Vivaldi G", "sol": false, "altura": 0, "medidas": {"larguraTotal": 146, "lente": 50, "ponte": 23, "haste": 145}, "cores": [{"en": "Tortoise Blue", "frente": "img/vivaldi-tortoise-blue-frente.png", "lado": "img/vivaldi-tortoise-blue-lado-e.png", "ladoD": "img/vivaldi-tortoise-blue-lado-d.png", "foto": "img/vivaldi-tortoise-blue.jpg"}, {"en": "Burgundy", "frente": "img/vivaldi-burgundy-frente.png", "lado": "img/vivaldi-burgundy-lado-e.png", "ladoD": "img/vivaldi-burgundy-lado-d.png", "foto": "img/vivaldi-burgundy.jpg"}, {"en": "Brown Gradient", "frente": "img/vivaldi-brown-gradient-frente.png", "foto": "img/vivaldi-brown-gradient.jpg"}]}, {"nome": "Marinho", "sol": false, "altura": 0, "medidas": {"larguraTotal": 134.8, "lente": 44.6, "ponte": 23.3, "haste": 145}, "cores": [{"en": "Tortoise Blue", "frente": "img/marinho-tortoise-blue-frente.png", "lado": "img/marinho-tortoise-blue-lado-e.png", "ladoD": "img/marinho-tortoise-blue-lado-d.png", "foto": "img/marinho-tortoise-blue.jpg"}, {"en": "Tortoise Havana", "frente": "img/marinho-tortoise-havana-frente.png", "foto": "img/marinho-tortoise-havana.jpg"}]}];
+  const escolhida = ARMACOES.map(() => 0);
+
+  document.getElementById('frames').replaceChildren(...ARMACOES.map((a, i) => {
+    const art = document.createElement('article');
+    art.className = 'frame';
+    const tipo = a.sol ? 'Sunglasses' : 'Optical frame';
+    art.innerHTML = `<figure><img src="${a.cores[0].foto}" alt="${a.nome} ${a.cores[0].en} ${tipo.toLowerCase()}" loading="lazy" width="900" height="900"></figure>
+      <div class="head"><h2>${a.nome}</h2><p class="sub">${tipo}</p></div>
+      <ul class="swatches" aria-label="Colours">${a.cores.map((c, j) => `<li><button type="button" data-cor="${j}" aria-pressed="${j === 0}">${c.en}</button></li>`).join('')}</ul>
+      <button type="button" class="btn btn-ink" data-provar="${i}">Try it on</button>`;
+    art.querySelector('.swatches').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cor]');
+      if (!b) return;
+      escolhida[i] = Number(b.dataset.cor);
+      art.querySelectorAll('[data-cor]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const img = art.querySelector('figure img'), c = a.cores[escolhida[i]];
+      img.src = c.foto; img.alt = `${a.nome} ${c.en} ${tipo.toLowerCase()}`;
+    });
+    return art;
+  }));
+
+  document.addEventListener('click', async (e) => {
+    const botao = e.target.closest('[data-provar]');
+    if (!botao) return;
+    botao.disabled = true;
+    try {
+      const m = await import('/demo/provador.js');
+      const i = Number(botao.dataset.provar), a = ARMACOES[i];
+      // Só as cores da armação escolhida: com as 18 juntas, a lista de cores cobre metade do rosto.
+      m.abrirProvador({
+        titulo: a.nome, sol: a.sol, idioma: 'en', altura: a.altura, medidas: a.medidas,
+        cores: a.cores.map((c, j) => ({ id: j + 1, nome: c.en, frente: c.frente, ladoEsquerdo: c.lado, ladoDireito: c.ladoD, lente: c.lente })),
+        inicial: escolhida[i] + 1,
+      });
+    } catch (erro) {
+      console.error('Virtual try-on:', erro);
+    } finally {
+      botao.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
